@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALTAIR Residences — Watch it rise</title>
+<meta name="description" content="Concept website for a luxury residential tower: watch it rise floor by floor, pick your floor and fly into your living room.">
+<meta property="og:title" content="ALTAIR Residences — Watch it rise">
+<meta property="og:image" content="photos/tower.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Dusk over the city: midnight ink, ivory, window-light amber, lilac sky — Bodoni display, Hanken body; one pinned scroll story: rise → pick a floor → fly in → evening */
+  --ink: #0a0d14;
+  --ink-2: #121724;
+  --ivory: #f4efe6;
+  --amber: #f2c27b;
+  --lilac: #a99bd6;
+  --mute: rgba(244,239,230,.68);
+  --line: rgba(244,239,230,.15);
+  --f-d: 'Bodoni Moda', Georgia, serif;
+  --f-b: 'Hanken Grotesk', system-ui, sans-serif;
+  color-scheme: dark;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--ink);color:var(--ivory);font-family:var(--f-b);font-weight:400;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:var(--f-d);font-weight:400;letter-spacing:-.01em}
+.kick{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 2.6rem;background:linear-gradient(rgba(10,13,20,.75),transparent)}
+.logo{font-family:var(--f-d);font-size:1.35rem;letter-spacing:.28em}
+.logo small{font-family:var(--f-b);font-size:.75rem;letter-spacing:.3em;color:var(--mute);margin-left:.6rem}
+header nav{display:flex;gap:2.2rem;font-size:.9rem;color:var(--mute)}
+header nav a:hover{color:var(--ivory)}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--ivory);color:var(--ink);padding:.75rem 1.3rem;border-radius:999px;font-size:.9rem;font-weight:600;transition:background .3s}
+.cta:hover{background:var(--amber)}
+
+/* RISE */
+.rise{position:relative;height:340vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0;background-size:cover;background-position:center}
+.l-build{background-image:url(photos/build.jpg)}
+.l-tower{background-image:url(photos/tower.jpg);clip-path:inset(80% 38.4% 19% 35.6%)}
+.l-full{background-image:url(photos/tower.jpg);opacity:0}
+.scan{position:absolute;left:35.6%;right:38.4%;top:80%;height:2px;background:var(--amber);box-shadow:0 0 18px 4px rgba(242,194,123,.7),0 0 60px 12px rgba(242,194,123,.25)}
+.stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,13,20,.78) 0%,rgba(10,13,20,.15) 38%,transparent 60%),linear-gradient(0deg,rgba(10,13,20,.7),transparent 30%)}
+.rise-copy{position:absolute;z-index:3;left:2.6rem;top:50%;transform:translateY(-50%);max-width:30rem}
+.rise-copy h1{font-size:clamp(2.6rem,5.6vw,5.6rem);line-height:1.02;margin:1.2rem 0}
+.rise-copy h1 em{color:var(--amber)}
+.rise-copy p{color:var(--mute);font-size:1.1rem;line-height:1.6;max-width:26rem}
+.copy-b{opacity:0;max-width:34rem}
+.copy-b h1{font-size:clamp(2.4rem,4.4vw,4.4rem)}
+.meter{position:absolute;z-index:3;right:2.6rem;bottom:2.4rem;text-align:right}
+.meter .n{font-family:var(--f-d);font-size:clamp(4rem,9vw,8.5rem);line-height:.9}
+.meter .n small{font-size:.3em;color:var(--mute);font-family:var(--f-b);letter-spacing:.1em;margin-left:.3rem}
+.meter .lbl{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:.6rem}
+.timeline{position:absolute;z-index:3;left:2.6rem;right:2.6rem;bottom:1.2rem;height:2px;background:var(--line);max-width:calc(100% - 22rem)}
+.timeline i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+.timeline span{position:absolute;top:.7rem;font-size:.78rem;color:var(--mute);letter-spacing:.08em}
+.timeline span:last-child{right:0}
+.hint{position:absolute;z-index:3;left:50%;bottom:2.2rem;transform:translateX(-50%);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+
+/* PICKER */
+.pick{padding:16vh 2.6rem 14vh;display:grid;grid-template-columns:1fr 360px 1fr;gap:4rem;align-items:center;background:radial-gradient(ellipse at 50% 30%,#1b2033 0%,var(--ink) 65%)}
+.pick-intro h2{font-size:clamp(2.4rem,4.4vw,4.4rem);line-height:1.04;margin:1rem 0 1.2rem}
+.pick-intro p{color:var(--mute);line-height:1.65;max-width:24rem}
+.tower{display:flex;flex-direction:column-reverse;gap:3px;padding:14px 14px 0;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(169,155,214,.08),rgba(242,194,123,.04));position:relative}
+.tower::before{content:'';position:absolute;left:-30px;right:-30px;bottom:-1px;height:1px;background:var(--line)}
+.floor{height:19px;border-radius:3px;background:rgba(244,239,230,.06);display:flex;align-items:center;justify-content:space-between;padding:0 .6rem;font-size:.72rem;color:transparent;transition:background .25s,color .25s,transform .25s}
+.floor:hover,.floor:focus-visible{background:rgba(242,194,123,.35);color:var(--ivory);outline:none;transform:scaleX(1.04)}
+.floor.on{background:var(--amber);color:var(--ink);transform:scaleX(1.08)}
+.floor.sold{background:repeating-linear-gradient(135deg,rgba(244,239,230,.05) 0 4px,transparent 4px 8px)}
+.floor.sold:hover{background:rgba(244,239,230,.14)}
+.card{border:1px solid var(--line);border-radius:20px;padding:2rem;background:rgba(18,23,36,.7)}
+.card .fl{font-family:var(--f-d);font-size:5.5rem;line-height:.9}
+.card .fl small{font-family:var(--f-b);font-size:.85rem;letter-spacing:.2em;color:var(--mute);display:block;margin-bottom:.4rem;text-transform:uppercase}
+.rows{margin:1.6rem 0;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rows dt{color:var(--mute)}
+.fly{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--amber);color:var(--ink);border-radius:999px;padding:1rem 1.4rem;font-weight:600;transition:background .3s,transform .3s}
+.fly:hover{background:var(--ivory);transform:translateY(-2px)}
+.legend{display:flex;gap:1.2rem;margin-top:1rem;font-size:.8rem;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:.4rem;vertical-align:-1px;background:rgba(244,239,230,.1)}
+.legend i.s{background:repeating-linear-gradient(135deg,rgba(244,239,230,.25) 0 2px,transparent 2px 4px)}
+
+/* FLY IN */
+.flyin{position:relative;height:360vh}
+.f-tower{background-image:url(photos/tower.jpg);transform-origin:49% 30%;will-change:transform}
+.f-living{background-image:url(photos/living.jpg);opacity:0;transform:scale(1.25);will-change:transform,opacity}
+.dusk{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,40,.0),rgba(8,10,24,.0));pointer-events:none;opacity:0}
+.lamps{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 22% 48%,rgba(255,190,110,.55),transparent 16%),radial-gradient(circle at 38% 72%,rgba(255,190,110,.4),transparent 14%),radial-gradient(circle at 12% 30%,rgba(255,200,130,.35),transparent 10%);mix-blend-mode:screen}
+.fly-hud{position:absolute;z-index:3;left:2.6rem;bottom:2.4rem;max-width:34rem}
+.fly-hud h2{font-size:clamp(2.4rem,5vw,5rem);line-height:1.02;margin-top:.8rem}
+.fly-hud p{color:var(--mute);margin-top:1rem;line-height:1.6;max-width:26rem}
+.clock{position:absolute;z-index:3;right:2.6rem;bottom:2.4rem;text-align:right}
+.clock b{display:block;font-family:var(--f-d);font-weight:400;font-size:clamp(3rem,6vw,5.5rem);line-height:1}
+.clock span{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.flyin .stage::after{background:linear-gradient(0deg,rgba(10,13,20,.75),transparent 40%)}
+
+/* RESIDENCES */
+.res{padding:16vh 2.6rem 10vh}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3.5rem}
+.head h2{font-size:clamp(2.4rem,4.4vw,4.4rem);line-height:1.04;margin-top:.8rem}
+.head p{max-width:24rem;color:var(--mute);line-height:1.6}
+.types{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.type{padding:2.2rem 2rem 2.4rem 0;display:flex;flex-direction:column;gap:1rem}
+.type+.type{padding-left:2rem;border-left:1px solid var(--line)}
+.type h3{font-family:var(--f-d);font-weight:400;font-size:2.2rem}
+.type dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.4rem;font-size:.95rem}
+.type dt{color:var(--mute)}
+.type .price{margin-top:auto;font-family:var(--f-d);font-size:1.6rem;color:var(--amber)}
+
+/* AMENITIES */
+.amen{padding:8vh 2.6rem 14vh;display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem}
+.ph{position:relative;border-radius:22px;overflow:hidden;min-height:68vh}
+.ph .bg{position:absolute;inset:-10% 0;background-size:cover;background-position:center;will-change:transform}
+.ph figcaption{position:absolute;left:1.6rem;right:1.6rem;bottom:1.5rem;z-index:2}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,13,20,.8),transparent 45%)}
+.ph h3{font-family:var(--f-d);font-weight:400;font-size:2rem}
+.ph p{color:var(--mute);margin-top:.4rem}
+
+/* BOOK */
+.book{padding:14vh 2.6rem;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start;border-top:1px solid var(--line)}
+.book h2{font-size:clamp(2.6rem,5vw,5rem);line-height:1.02;margin-top:.8rem}
+.book .lede{color:var(--mute);line-height:1.65;margin-top:1.2rem;max-width:28rem}
+form{display:grid;gap:1rem}
+.fld{display:flex;flex-direction:column;gap:.45rem}
+.fld label{font-size:.85rem;color:var(--mute)}
+.fld input,.fld select{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:.95rem 1rem;color:var(--ivory);font:inherit;outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus{border-color:var(--amber)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit{margin-top:.6rem;background:var(--amber);color:var(--ink);border-radius:999px;padding:1.05rem 1.4rem;font-weight:600;display:flex;justify-content:space-between}
+.submit:hover{background:var(--ivory)}
+.status{min-height:1.4em;color:var(--amber)}
+.fine{font-size:.85rem;color:var(--mute);line-height:1.55}
+
+footer{padding:2.4rem 2.6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--mute)}
+
+@media (max-width:960px){
+  header{padding:1rem 1.2rem} header nav{display:none}
+  .rise-copy{left:1.2rem;right:1.2rem;top:auto;bottom:9rem;transform:none}
+  .meter{right:1.2rem;bottom:2.4rem}
+  .meter .n{font-size:3.4rem}
+  .timeline{left:1.2rem;max-width:calc(100% - 10rem)}
+  .hint{display:none}
+  .pick{grid-template-columns:1fr;padding:12vh 1.2rem;gap:2.5rem}
+  .tower{max-width:320px;margin:0 auto;width:100%}
+  .fly-hud{left:1.2rem;right:1.2rem;bottom:7rem}
+  .clock{right:1.2rem;bottom:1.6rem}
+  .res,.amen,.book{padding-left:1.2rem;padding-right:1.2rem}
+  .head{flex-direction:column;align-items:flex-start}
+  .types{grid-template-columns:1fr}
+  .type+.type{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .amen{grid-template-columns:1fr}
+  .ph{min-height:52vh}
+  .book{grid-template-columns:1fr}
+  footer{flex-direction:column;padding:2rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#top" class="logo">ALTAIR<small>RESIDENCES</small></a>
+  <nav><a href="#pick">Choose a floor</a><a href="#res">Residences</a><a href="#amen">Amenities</a></nav>
+  <a href="#book" class="cta">Book a preview →</a>
+</header>
+
+<main id="top">
+  <section class="rise" id="rise">
+    <div class="stage">
+      <div class="layer l-build" role="img" aria-label="Aerial view of the tower under construction at dusk"></div>
+      <div class="layer l-tower" aria-hidden="true"></div>
+      <div class="layer l-full" role="img" aria-label="The completed ALTAIR tower lit at dusk"></div>
+      <div class="scan" aria-hidden="true"></div>
+
+      <div class="rise-copy copy-a">
+        <div class="kick">24 floors · Handover 2027</div>
+        <h1 class="d">Your home isn't <em>built</em> yet.</h1>
+        <p>So we built it for you, floor by floor. Scroll and watch ALTAIR rise over the city.</p>
+      </div>
+      <div class="rise-copy copy-b">
+        <div class="kick">ALTAIR Residences</div>
+        <h1 class="d">Twenty-four floors <em>above</em> the city.</h1>
+        <p>96 residences, a rooftop pool and a lobby that feels like a hotel. Now pick yours.</p>
+      </div>
+
+      <div class="meter"><div class="n"><span id="floorN">00</span><small>/ 24</small></div><div class="lbl" id="floorL">Breaking ground</div></div>
+      <div class="timeline"><i id="tl"></i><span>2025 · Foundations</span><span>2027 · Handover</span></div>
+      <div class="hint">Scroll to build</div>
+    </div>
+  </section>
+
+  <section class="pick" id="pick">
+    <div class="pick-intro">
+      <div class="kick">Step 1 · Choose a floor</div>
+      <h2 class="d">Pick the floor.<br>We'll fly you in.</h2>
+      <p>Every floor has four residences. Hover the tower to see what's available, then fly straight into the living room.</p>
+      <div class="legend"><span><i></i>Available</span><span><i class="s"></i>Sold</span></div>
+    </div>
+    <div class="tower" id="tower" role="listbox" aria-label="Floors"></div>
+    <div class="card" aria-live="polite">
+      <div class="fl"><small>Floor</small><span id="cFloor">19</span></div>
+      <dl class="rows">
+        <div><dt>View</dt><dd id="cView">Skyline view</dd></div>
+        <div><dt>Residences left</dt><dd id="cLeft">2 of 4</dd></div>
+        <div><dt>Ceiling height</dt><dd id="cCeil">3.2 m</dd></div>
+        <div><dt>Price from</dt><dd id="cPrice">$412,000</dd></div>
+      </dl>
+      <a href="#flyin" class="fly" id="flyBtn">Fly into floor <span id="cFly">19</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="flyin" id="flyin">
+    <div class="stage">
+      <div class="layer f-tower" id="fTower" aria-hidden="true"></div>
+      <div class="layer f-living" id="fLiving" role="img" aria-label="Living room on a high floor with a sunset view over the city"></div>
+      <div class="dusk" id="dusk"></div>
+      <div class="lamps" id="lamps"></div>
+      <div class="fly-hud">
+        <div class="kick" id="flyKick">Floor 19 · Residence 19B</div>
+        <h2 class="d" id="flyTitle">Land in your living room.</h2>
+        <p id="flyText">Floor-to-ceiling glass on three sides. Watch the city switch on below you as the evening comes in.</p>
+      </div>
+      <div class="clock"><b id="clock">18:40</b><span>Golden hour → night</span></div>
+    </div>
+  </section>
+
+  <section class="res" id="res">
+    <div class="head">
+      <div><div class="kick">Residences</div><h2 class="d">Three ways to live above it all.</h2></div>
+      <p>Every residence has a private balcony, smart climate control and a dedicated parking bay.</p>
+    </div>
+    <div class="types">
+      <article class="type">
+        <h3>Two-bedroom</h3>
+        <dl><dt>Area</dt><dd>118 m²</dd><dt>Floors</dt><dd>3 – 12</dd><dt>Balcony</dt><dd>14 m²</dd></dl>
+        <div class="price">from $289,000</div>
+      </article>
+      <article class="type">
+        <h3>Three-bedroom</h3>
+        <dl><dt>Area</dt><dd>164 m²</dd><dt>Floors</dt><dd>13 – 22</dd><dt>Balcony</dt><dd>22 m²</dd></dl>
+        <div class="price">from $398,000</div>
+      </article>
+      <article class="type">
+        <h3>Sky penthouse</h3>
+        <dl><dt>Area</dt><dd>312 m²</dd><dt>Floors</dt><dd>23 – 24</dd><dt>Terrace</dt><dd>80 m²</dd></dl>
+        <div class="price">from $940,000</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="amen" id="amen">
+    <figure class="ph"><div class="bg" style="background-image:url(photos/pool.jpg)"></div>
+      <figcaption><div class="kick">Floor 24</div><h3>Infinity pool over the skyline</h3><p>Heated, open until midnight, residents only.</p></figcaption></figure>
+    <figure class="ph"><div class="bg" style="background-image:url(photos/lobby.jpg)"></div>
+      <figcaption><div class="kick">Ground floor</div><h3>A lobby like a hotel</h3><p>24/7 concierge and valet parking.</p></figcaption></figure>
+  </section>
+
+  <section class="book" id="book">
+    <div>
+      <div class="kick">Private preview</div>
+      <h2 class="d">See floor <span id="bFloor">19</span> before anyone else.</h2>
+      <p class="lede">Book a 30-minute walkthrough in our sales gallery or on a video call. We'll hold your chosen floor for 48 hours.</p>
+    </div>
+    <form id="form">
+      <div class="two">
+        <div class="fld"><label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Your name"></div>
+        <div class="fld"><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="tp">Residence</label><select id="tp"><option>Two-bedroom</option><option selected>Three-bedroom</option><option>Sky penthouse</option></select></div>
+        <div class="fld"><label for="vf">Visit</label><select id="vf"><option>Sales gallery</option><option>Video call</option></select></div>
+      </div>
+      <button class="submit" type="submit">Book my preview <span aria-hidden="true">→</span></button>
+      <p class="status" id="status" role="status"></p>
+      <p class="fine">Design concept. ALTAIR is a fictional project; renders are illustrations and prices are examples.</p>
+    </form>
+  </section>
+</main>
+
+<footer><span>ALTAIR Residences — concept by SFX Design Studio</span><span>© 2026</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const FLOORS = 24, SOLD = [2, 5, 6, 9, 11, 14, 17, 20, 23];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+
+  /* ---- Floor picker ---- */
+  const info = f => ({
+    view: f >= 23 ? 'Penthouse · 360° view' : f >= 16 ? 'Skyline view' : f >= 8 ? 'City view' : 'Garden view',
+    left: SOLD.includes(f) ? 'Sold out' : `${(f * 7) % 3 + 1} of 4`,
+    ceil: f >= 23 ? '3.6 m' : '3.2 m',
+    price: '$' + (f >= 23 ? 940000 + (f - 23) * 60000 : 250000 + f * 8500).toLocaleString('en-US')
+  });
+  let floor = 19;
+  const tower = $('tower');
+  for (let f = 1; f <= FLOORS; f++) {
+    const b = document.createElement('button');
+    b.className = 'floor' + (SOLD.includes(f) ? ' sold' : '');
+    b.setAttribute('role', 'option');
+    b.setAttribute('aria-label', `Floor ${f}${SOLD.includes(f) ? ', sold out' : ''}`);
+    b.innerHTML = `<span>${pad(f)}</span><span>${SOLD.includes(f) ? 'Sold' : info(f).price}</span>`;
+    b.addEventListener('mouseenter', () => show(f));
+    b.addEventListener('focus', () => show(f));
+    b.addEventListener('click', () => { select(f); });
+    tower.appendChild(b);
+  }
+  tower.addEventListener('mouseleave', () => show(floor));
+  function show(f) {
+    const i = info(f);
+    $('cFloor').textContent = f; $('cView').textContent = i.view; $('cLeft').textContent = i.left;
+    $('cCeil').textContent = i.ceil; $('cPrice').textContent = SOLD.includes(f) ? '—' : i.price;
+  }
+  function select(f) {
+    if (SOLD.includes(f)) { show(f); return; }
+    floor = f;
+    [...tower.children].forEach((b, k) => { b.classList.toggle('on', k + 1 === f); b.setAttribute('aria-selected', k + 1 === f); });
+    show(f);
+    $('cFly').textContent = f; $('bFloor').textContent = f;
+    $('flyKick').textContent = `Floor ${f} · Residence ${f}B`;
+    const y = 73 - (f - .5) / FLOORS * 53;
+    $('fTower').style.transformOrigin = `49% ${y}%`;
+  }
+  select(19);
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('nm').value.trim();
+    $('status').textContent = n ? `Thank you, ${n}. Floor ${floor} is on hold for 48 hours — we'll call you shortly.` : 'Please add your name so we know who to call.';
+  });
+
+  if (!window.gsap || reduce) {
+    document.querySelector('.l-tower').style.clipPath = 'none';
+    document.querySelector('.l-full').style.opacity = 1;
+    document.querySelector('.scan').style.display = 'none';
+    $('floorN').textContent = FLOORS; $('floorL').textContent = 'Completed';
+    $('fLiving').style.opacity = 1; $('fLiving').style.transform = 'none';
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---- Rise: the tower grows floor by floor ---- */
+  const TOP = 12, BASE = 80;
+  const stages = ['Breaking ground', 'Podium & lobby', 'Residences rising', 'Sky floors', 'Crown lit', 'Completed'];
+  const rise = { p: 0 };
+  const applyRise = () => {
+    const p = rise.p, grow = gsap.utils.clamp(0, 1, p / .78);
+    const top = BASE - (BASE - TOP) * grow;
+    document.querySelector('.l-tower').style.clipPath = `inset(${top}% 38.4% 19% 35.6%)`;
+    const scan = document.querySelector('.scan');
+    scan.style.top = top + '%'; scan.style.opacity = grow < 1 ? 1 : 0;
+    document.querySelector('.l-full').style.opacity = gsap.utils.clamp(0, 1, (p - .8) / .14);
+    const f = Math.round(grow * FLOORS);
+    $('floorN').textContent = pad(f);
+    $('floorL').textContent = p > .93 ? stages[5] : stages[Math.min(4, Math.floor(grow * 5))];
+    $('tl').style.transform = `scaleX(${p})`;
+  };
+  gsap.timeline({ scrollTrigger: { trigger: '#rise', start: 'top top', end: 'bottom bottom', scrub: .6 } })
+    .to(rise, { p: 1, ease: 'none', duration: 1, onUpdate: applyRise }, 0)
+    .to('.copy-a', { autoAlpha: 0, y: -40, duration: .12 }, .18)
+    .fromTo('.copy-b', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .1 }, .76)
+    .to('.hint', { autoAlpha: 0, duration: .05 }, .03)
+    .fromTo('.l-build, .l-tower, .l-full', { scale: 1.12 }, { scale: 1, ease: 'none', duration: 1 }, 0);
+
+  /* ---- Fly in: zoom into the chosen floor, land in the living room, evening falls ---- */
+  const clock = { m: 18 * 60 + 40 };
+  gsap.timeline({ scrollTrigger: { trigger: '#flyin', start: 'top top', end: 'bottom bottom', scrub: .6 } })
+    .fromTo('#fTower', { scale: 1 }, { scale: 9, ease: 'power2.in', duration: .45 }, 0)
+    .fromTo('#fTower', { filter: 'blur(0px)' }, { filter: 'blur(6px)', duration: .12 }, .33)
+    .to('#fLiving', { opacity: 1, duration: .12 }, .36)
+    .to('#fLiving', { scale: 1, ease: 'power2.out', duration: .3 }, .36)
+    .fromTo('.fly-hud', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .1 }, .5)
+    .to('#dusk', { opacity: 1, background: 'linear-gradient(180deg,rgba(14,16,48,.55),rgba(8,10,24,.35))', duration: .4 }, .58)
+    .to('#lamps', { opacity: 1, duration: .3 }, .7)
+    .to('#fLiving', { filter: 'saturate(1.15) brightness(.82)', duration: .4 }, .58)
+    .to(clock, { m: 21 * 60 + 5, duration: .5, ease: 'none', onUpdate: () => $('clock').textContent = `${Math.floor(clock.m / 60)}:${pad(Math.floor(clock.m % 60))}` }, .5)
+    .add(() => {}, 1);
+
+  $('flyBtn').addEventListener('click', e => {
+    e.preventDefault();
+    const st = ScrollTrigger.getAll().find(s => s.trigger === $('flyin'));
+    scrollTo({ top: st ? st.start + (st.end - st.start) * .62 : $('flyin').offsetTop, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('.ph .bg').forEach(bg =>
+    gsap.fromTo(bg, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: bg.parentElement, scrub: true } }));
+  gsap.utils.toArray('.type, .head, .pick-intro, .card, .book > div, form').forEach(el =>
+    gsap.from(el, { y: 50, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+
+  applyRise();
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
